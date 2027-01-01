@@ -40,3 +40,9 @@ Windows 11 · Rainmeter 非官方插件 · 1.1.0 候选版 · [English](README.e
 1.1.0 新增安装入口、依赖校验、绑定快捷入口和登录网络限制。1.0.4 为原始桌面版。候选版已验证隔离安装、拒绝覆盖、模拟广播、离线授权流程和 Rainmeter 模拟读数。Windows 蓝牙实测已收到匹配型号的加密广播。未重新登录真实账号，也未用真实密钥验证候选版读数。安装需联网，依赖上游服务可用。仅作环境参考，不用于安全告警，无精度或服务保证。
 
 开发测试需先把锁定依赖安装到源码目录的 vendor。运行 python -m pip install --require-hashes --no-deps --only-binary=:all: --target vendor -r requirements.txt 后执行 python -B -m unittest discover。第三方说明见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
+## 版权与许可
+
+Copyright (c) 2027 White030
+
+本项目的原创代码和文档采用 [MIT 许可证](LICENSE)。分发软件副本或其中的实质性部分时，请保留版权声明和许可声明。第三方组件沿用[各自的许可证](THIRD_PARTY.md)。

@@ -22,3 +22,9 @@ A dash means a reading is missing or over 24 hours old. The timestamp reflects t
 Unload the skin to stop listening within about one minute. Move the installed folder out of Skins after shutdown. Keep a backup of the old skin, source and private data before upgrading. Restore at the original path to roll back. No new startup task is created. See [security notes](SECURITY.md) and [third-party notices](THIRD_PARTY.md).
 
 1.1.0 adds installation, pinned downloads, binding launchers and network restrictions to 1.0.4. Verified isolated installation, overwrite refusal, offline tests, simulated sign-in and synthetic Rainmeter display. A Windows BLE receiver detected a matching encrypted advertisement. Live re-enrollment and real readings with this candidate remain unverified. Provided as is for personal reference. No measurement or availability guarantees.
+
+## Copyright and license
+
+Copyright (c) 2027 White030
+
+Original code and documentation are available under the [MIT License](LICENSE). Include the copyright and permission notices in all copies or substantial portions of the software. [Third-party components](THIRD_PARTY.md) retain their respective licenses.
