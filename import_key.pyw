@@ -2,6 +2,7 @@
 import sys,os,logging,asyncio,threading,queue,time
 from pathlib import Path
 import reader
+from net_policy import safe, restrict
 import tkinter as tk
 from tkinter import ttk
 logging.disable(logging.CRITICAL)
@@ -29,7 +30,7 @@ async def fetch(user,password,mac):
     sys.path.insert(0,str(reader.BASE/'login'))
     from aiohttp import ClientSession,ClientTimeout
     import cloud
-    async with ClientSession(timeout=ClientTimeout(total=24)) as sess:
+    async with ClientSession(middlewares=(restrict,),timeout=ClientTimeout(total=24)) as sess:
         client=cloud.XiaomiCloudTokenFetch(user,password,sess)
         try:
             device=await client.get_device_info(mac[::-1].hex(),['cn'])
@@ -38,7 +39,7 @@ async def fetch(user,password,mac):
             p=urlparse(e.url)
             if p.scheme=='https' and p.hostname=='account.xiaomi.com':
                 import webbrowser
-                webbrowser.open(e.url)
+                webbrowser.open(safe(e.url,'account.xiaomi.com'))
                 raise LookupError('请在小米官方页面验证，再重新登录。')
             raise LookupError('需要小米账号二次验证。')
         except cloud.XiaomiCloudInvalidAuthenticationException:

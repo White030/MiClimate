@@ -10,10 +10,10 @@ ini=f'''[Rainmeter]
 Update=10000
 AccurateText=1
 DynamicWindowSize=1
-OnRefreshAction=["{Path(sys.executable).with_name('pythonw.exe')}" -B "{base/'reader.py'}" "#@#."]
+OnRefreshAction=["{Path(sys.executable).with_name('pythonw.exe')}" -B -E -s "{base/'reader.py'}" "#@#."]
 [Metadata]
 Name=MiClimate
-Version=1.1
+Version=1.1.0
 [Variables]
 updated=最后更新
 [Listener]

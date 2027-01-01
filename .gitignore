@@ -9,3 +9,11 @@
 !/.gitignore
 !/requirements.txt
 !/requirements-login.txt
+!/Install.cmd
+!/install.py
+!/net_policy.py
+!/test_release.py
+!/preview.png
+!/SECURITY.md
+!/README.en.md
+!/THIRD_PARTY.md

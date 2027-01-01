@@ -1,16 +1,12 @@
 import sys,logging,os,time,asyncio,queue,threading,tkinter as tk
-from urllib.parse import urlsplit
+from net_policy import safe, restrict
 import reader
 sys.path[:0]=[str(reader.BASE/'login'),str(reader.BASE/'login/xiaomi_ble')]
-import cloud,aiohttp
 logging.disable(logging.CRITICAL)
 os.environ.pop('SSLKEYLOGFILE',None)
+import cloud,aiohttp
 ui=queue.Queue()
 def show(s,img=None):ui.put((s,img))
-def safe(url,domain):
-    p=urlsplit(url)
-    if p.scheme!='https' or p.username or not (p.hostname==domain or p.hostname.endswith('.'+domain)):raise ValueError()
-    return url
 async def lookup(c,mac):
     homes=(await c.get_homes('cn'))['result']['homelist']
     for h in homes:
@@ -23,13 +19,20 @@ async def lookup(c,mac):
 async def work(q):
     global phase
     phase='获取二维码'
-    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
+    async with aiohttp.ClientSession(middlewares=(restrict,),timeout=aiohttp.ClientTimeout(total=20)) as session:
         c=cloud.XiaomiCloudConnector('','',session)
         params=dict(_qrsize='320',qs='%3Fsid%3Dxiaomiio%26_json%3Dtrue',callback='https://sts.api.io.mi.com/sts',_hasLogo='false',sid='xiaomiio',serviceParam='',_locale='zh_CN',_dc=str(int(time.time()*1000)))
         async with session.get('https://account.xiaomi.com/longPolling/loginUrl',params=params,allow_redirects=False) as r:
+            if r.status!=200:raise ValueError()
             meta=c.to_json(await r.text())
         async with session.get(safe(meta['qr'],'account.xiaomi.com'),allow_redirects=False) as r:
-            img=await r.read()
+            if r.status!=200:raise ValueError()
+            data=bytearray()
+            async for part in r.content.iter_chunked(16384):
+                data.extend(part)
+                if len(data)>1048576:raise ValueError()
+            img=bytes(data)
+            if len(img)<24 or any(not 0<int.from_bytes(img[i:i+4],'big')<=1024 for i in (16,20)):raise ValueError()
             if not img.startswith(b'\x89PNG'):raise ValueError()
         show('请用米家 App 扫码，确认登录小米账号',img)
         phase='扫码确认'

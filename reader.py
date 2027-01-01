@@ -1,6 +1,6 @@
-"""MiClimate 1.0. Passive MiBeacon v5 listener for MJWSD06MMC. No GATT."""
+"""MiClimate 1.1.0. Passive MiBeacon v5 listener for MJWSD06MMC. No GATT."""
 from pathlib import Path
-import os,sys,ctypes as ct,struct,time,math,json,queue
+import tempfile,os,sys,ctypes as ct,struct,time,math,json,queue
 BASE=Path(__file__).resolve().parent
 sys.path.insert(0,str(BASE/'vendor'))
 DATA=Path(os.environ['LOCALAPPDATA'])/'MiClimate'
@@ -22,9 +22,15 @@ def protect(b,unlock=False):
         ct.windll.kernel32.LocalFree(ct.c_void_p(dst.pointer))
 
 def atomic(p,b):
-    tmp=p.with_suffix('.tmp'+str(os.getpid()))
-    tmp.write_bytes(b)
-    os.replace(tmp,p)
+    with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:
+        tmp=Path(f.name)
+        try:f.write(b)
+        except BaseException:
+            f.close()
+            tmp.unlink(missing_ok=True)
+            raise
+    try:os.replace(tmp,p)
+    finally:tmp.unlink(missing_ok=True)
 
 def store_key(text):
     key=bytes.fromhex(text.strip())
@@ -37,7 +43,7 @@ def parse(frame,addr,key):
     flags=frame[0]
     if flags&128:return 'other',{}
     if not frame[1]&1:return 'pair',{}
-    if not flags&64:return 'seen',{}
+    if not flags&64:return 'other',{}
     i=5
     if flags&16:
         if len(frame)<11:return 'bad',{}
