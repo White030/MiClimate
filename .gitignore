@@ -1,0 +1,11 @@
+*
+!/reader.py
+!/build.py
+!/test_reader.py
+!/climate.lua
+!/import_key.pyw
+!/scan_once.pyw
+!/README.md
+!/.gitignore
+!/requirements.txt
+!/requirements-login.txt
