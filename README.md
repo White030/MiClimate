@@ -1,6 +1,6 @@
 # 米家温湿度计 3 mini 桌面显示
 
-Windows 11 · Rainmeter 非官方插件 · 1.1.0 候选版 · [English](README.en.md)
+Windows 11 · Rainmeter 非官方插件 · 1.1.0 · [English](README.en.md)
 
 在电脑桌面查看室温、相对湿度和最近更新时间。电脑直接接收温湿度计的蓝牙广播，无需网关、刷机或常驻手机连接。日常读取在本机完成。
 
@@ -14,8 +14,10 @@ Windows 11 · Rainmeter 非官方插件 · 1.1.0 候选版 · [English](README.e
 
 ## 第一次安装
 
+[下载 Windows x64 安装包](https://github.com/White030/MiClimate/releases/download/v1.1.0/MiClimate-1.1.0-Windows-x64.zip) · [SHA-256 校验值](https://github.com/White030/MiClimate/releases/download/v1.1.0/SHA256SUMS.txt)
+
 1. 安装 [Rainmeter](https://www.rainmeter.net/) 4.5 标准版并启动一次。安装 [Python 3.12 x64](https://www.python.org/downloads/windows/)，保留 Python Launcher、pip 和 Tcl/Tk。
-2. 解压完整源码，用普通权限双击 **Install.cmd**。程序从 PyPI 获取锁定的依赖，校验文件、运行测试，在 Rainmeter 的 Skins 目录生成 MiClimate。不要在云盘共享目录安装。现有同名目录不会被覆盖。
+2. 将安装包全部解压到本地目录，用普通权限双击 **Install.cmd**。程序从 PyPI 获取锁定的依赖，校验文件、运行测试，在 Rainmeter 的 Skins 目录生成 MiClimate。不要在云盘共享目录安装。现有同名目录不会被覆盖。
 3. 在米家 App 绑定设备，按说明短按侧键开启广播，退出设备详情页。长按可能重置设备。附近只保留一台同型号设备。
 4. 打开安装完成时显示的 MiClimate 文件夹，选择下面一种方式。已有有效绑定的用户可跳过此步。
 5. 在 Rainmeter 管理窗口点击「全部刷新」，选择 **MiClimate → MiClimate.ini → 加载**。温度、湿度可能先后出现，请等几分钟。
@@ -37,7 +39,7 @@ Windows 11 · Rainmeter 非官方插件 · 1.1.0 候选版 · [English](README.e
 
 ## 验证范围与版本
 
-1.1.0 新增安装入口、依赖校验、绑定快捷入口和登录网络限制。1.0.4 为原始桌面版。候选版已验证隔离安装、拒绝覆盖、模拟广播、离线授权流程和 Rainmeter 模拟读数。Windows 蓝牙实测已收到匹配型号的加密广播。未重新登录真实账号，也未用真实密钥验证候选版读数。安装需联网，依赖上游服务可用。仅作环境参考，不用于安全告警，无精度或服务保证。
+1.1.0 新增安装入口、依赖校验、绑定快捷入口和登录网络限制。1.0.4 为原始桌面版。已验证隔离安装、拒绝覆盖、模拟广播、离线授权流程和 Rainmeter 模拟读数。Windows 蓝牙实测已收到匹配型号的加密广播。已在一台设备上完成米家扫码绑定，温度与湿度均能读取。两项可能相隔数分钟上报。安装需联网，依赖上游服务可用。仅作环境参考，不用于安全告警，无精度或服务保证。
 
 开发测试需先把锁定依赖安装到源码目录的 vendor。运行 python -m pip install --require-hashes --no-deps --only-binary=:all: --target vendor -r requirements.txt 后执行 python -B -m unittest discover。第三方说明见 [THIRD_PARTY.md](THIRD_PARTY.md)。
 
